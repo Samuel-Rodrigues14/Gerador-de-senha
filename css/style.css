@@ -4,10 +4,15 @@
     --branco: #ffffff;
 }
 
+html{
+    scroll-behavior: smooth;
+}
+
 *{
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+    scrollbar-color: var(--cinza) var(--azul-marinho);
 }
 
 body{
@@ -251,6 +256,10 @@ p{
 }
 
 @media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+
     body.transicao-liquida::before,
     .resultado-senha.carregando::before{
         animation: none;
