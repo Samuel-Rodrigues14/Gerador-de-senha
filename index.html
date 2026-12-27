@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gerador de Senha</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <!--Titulo e resultado da senha-->
@@ -13,24 +14,64 @@
     <div>
         <button onclick="gerarSenha()">Gerar Senha</button>
         <!--Opções da senha-->
-        <div>
+        <div class="opcoes">
             <p>Opções:</p>
-            <!--tamanho-->
-            <label for="tamanho">Tamanho da senha:</label>
-            <input type="number" id="tamanho" value="12" min="4" max="32">
-            <!--letras maiúsculas-->
-            <label for="maiusculas">Incluir letras maiúsculas</label>
-            <input type="checkbox" id="maiusculas" checked>
-            <!--letras minúsculas-->
-            <label for="minusculas">Incluir letras minúsculas</label>
-            <input type="checkbox" id="minusculas" checked>
-            <!--números-->
-            <label for="numeros">Incluir números</label>
-            <input type="checkbox" id="numeros" checked>
-            <!--símbolos-->
-            <label for="simbolos">Incluir símbolos</label>
-            <input type="checkbox" id="simbolos" checked>
+            <ul>
+                <li>
+                    <label for="tamanho">Tamanho da senha:</label>
+                    <input type="number" id="tamanho" value="12" min="4" max="32">
+                </li>
+                <li>
+                    <label for="maiusculas">Incluir letras maiúsculas</label>
+                    <input type="checkbox" id="maiusculas" checked>
+                </li>
+                <li>
+                    <label for="minusculas">Incluir letras minúsculas</label>
+                    <input type="checkbox" id="minusculas" checked>
+                </li>
+                <li>
+                    <label for="numeros">Incluir números</label>
+                    <input type="checkbox" id="numeros" checked>
+                </li>
+                <li>
+                    <label for="simbolos">Incluir símbolos</label>
+                    <input type="checkbox" id="simbolos" checked>
+                </li>
+                <li>
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" maxlength="32">
+                    <label for="incluirNome">Incluir nome na senha</label>
+                    <input type="checkbox" id="incluirNome">
+                    <small class="aviso-nome">Usar seu nome pode deixar a senha mais fácil de adivinhar.</small>
+                </li>
+            </ul>
+        </div>
+        <p class="status-forca">Força da senha: <span id="forca" aria-live="polite">—</span></p>
+        <div id="barra-forca" class="barra-forca" role="progressbar"
+             aria-label="Força da senha" aria-valuemin="0" aria-valuemax="5"
+             aria-valuenow="0" aria-valuetext="Nenhuma senha gerada">
+            <div class="nivel-forca">
+                <span class="segmento-forca"></span>
+                <span>Muito fraca</span>
+            </div>
+            <div class="nivel-forca">
+                <span class="segmento-forca"></span>
+                <span>Fraca</span>
+            </div>
+            <div class="nivel-forca">
+                <span class="segmento-forca"></span>
+                <span>Moderada</span>
+            </div>
+            <div class="nivel-forca">
+                <span class="segmento-forca"></span>
+                <span>Forte</span>
+            </div>
+            <div class="nivel-forca">
+                <span class="segmento-forca"></span>
+                <span>Extra forte</span>
+            </div>
         </div>
     </div>
+    <script src="js/script.js"></script>
 </body>
 </html>

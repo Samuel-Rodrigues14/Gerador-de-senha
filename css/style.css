@@ -1,0 +1,145 @@
+:root{
+    --azul-marinho: #0B2C4A;
+    --cinza: #D9E2EC;
+    --branco: #ffffff;
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: var(--branco);
+    font-family: "Share Tech Mono", monospace;
+    color: var(--azul-marinho);
+    text-align: center;
+}
+
+h1{
+    padding: 2vh;
+    text-align: center;
+    font-size: 15vh;
+}
+
+h2{
+    padding: 2vh;
+    text-align: center;
+    font-size: 10vh;
+}
+
+.opcoes{
+    background-color: var(--branco);
+    padding: 2vh;
+    margin: 2vh auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 90vh;
+    border: 0.5vh solid var(--cinza);
+}
+
+ul{
+    list-style-position: inside;
+    padding: 1.5vh;
+}
+
+button{
+    background-color: var(--azul-marinho);
+    color: var(--cinza);
+    border: none;
+    padding: 4vh;
+    margin: 1vh;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: ease 0.3s;
+}
+
+button:hover{
+    background-color: var(--cinza);
+    color: var(--azul-marinho);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+input[type="number"],
+input[type="text"]{
+    padding: 2vh;
+    margin: 1vh;
+    border-radius: 12px;
+    border: 0.5vh solid var(--cinza);
+    transition: ease 0.3s;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus{
+    outline: none;
+}
+
+input:hover{
+    border-color: var(--azul-marinho);
+    box-shadow: 0 0 5px rgba(11, 44, 74, 0.5);
+    transform: translateY(-2px);
+}
+
+p{
+    padding: 2vh;
+    text-align: center;
+    font-size: 5vh;
+}
+
+.status-forca{
+    padding: 1vh;
+    font-size: 3vh;
+}
+
+.aviso-nome{
+    display: block;
+    font-size: 0.8rem;
+}
+
+.barra-forca{
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75vh;
+    max-width: 90vh;
+    margin: 0 auto 2vh;
+}
+
+.nivel-forca{
+    display: grid;
+    gap: 0.5vh;
+    font-size: clamp(0.65rem, 1.5vw, 1rem);
+}
+
+.segmento-forca{
+    height: 1.5vh;
+    min-height: 8px;
+    border-radius: 4px;
+    background-color: var(--cinza);
+    opacity: 0.45;
+}
+
+.nivel-forca.ativo .segmento-forca{
+    opacity: 1;
+}
+
+.nivel-forca:nth-child(1) .segmento-forca{
+    background-color: #d93025;
+}
+
+.nivel-forca:nth-child(2) .segmento-forca{
+    background-color: #f57c00;
+}
+
+.nivel-forca:nth-child(3) .segmento-forca{
+    background-color: #f9a825;
+}
+
+.nivel-forca:nth-child(4) .segmento-forca{
+    background-color: #7cb342;
+}
+
+.nivel-forca:nth-child(5) .segmento-forca{
+    background-color: #2e7d32;
+}
