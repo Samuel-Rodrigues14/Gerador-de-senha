@@ -17,6 +17,51 @@ body{
     text-align: center;
 }
 
+body > *{
+    position: relative;
+    z-index: 1;
+}
+
+body::before{
+    content: "";
+    position: fixed;
+    inset: -10%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.02) rotate(-20deg);
+    border-radius: 42% 58% 68% 32% / 40% 45% 55% 60%;
+    background:
+        radial-gradient(ellipse at 30% 35%, rgba(37, 104, 128, 0.55), transparent 55%),
+        linear-gradient(135deg, rgba(217, 226, 236, 0.96), rgba(110, 178, 201, 0.82));
+}
+
+body.transicao-liquida::before{
+    animation: transicao-liquida 2.1s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+@keyframes transicao-liquida{
+    0%{
+        opacity: 0;
+        transform: scale(0.02) rotate(-20deg);
+        border-radius: 42% 58% 68% 32% / 40% 45% 55% 60%;
+    }
+    18%{
+        opacity: 0.96;
+        transform: scale(0.55) rotate(0);
+    }
+    68%{
+        opacity: 0.92;
+        transform: scale(1.45) rotate(12deg);
+        border-radius: 60% 40% 35% 65% / 55% 35% 65% 45%;
+    }
+    100%{
+        opacity: 0;
+        transform: scale(1.9) rotate(22deg);
+        border-radius: 32% 68% 55% 45% / 35% 60% 40% 65%;
+    }
+}
+
 h1{
     padding: 2vh;
     text-align: center;
@@ -62,6 +107,17 @@ button:hover{
     transform: translateY(-2px);
 }
 
+button:disabled{
+    cursor: wait;
+}
+
+button:disabled:hover{
+    background-color: var(--azul-marinho);
+    color: var(--cinza);
+    box-shadow: none;
+    transform: none;
+}
+
 input[type="number"],
 input[type="text"]{
     padding: 2vh;
@@ -86,6 +142,33 @@ p{
     padding: 2vh;
     text-align: center;
     font-size: 5vh;
+}
+
+.resultado-senha{
+    min-height: 1.4em;
+}
+
+.resultado-senha.carregando{
+    color: transparent;
+    user-select: none;
+}
+
+.resultado-senha.carregando::before{
+    content: "";
+    display: inline-block;
+    width: min(45vw, 16ch);
+    height: 0.85em;
+    vertical-align: middle;
+    border-radius: 0.3em;
+    background: linear-gradient(90deg, var(--cinza) 25%, #f3f7fa 50%, var(--cinza) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 0.8s linear infinite;
+}
+
+@keyframes skeleton-shimmer{
+    to{
+        background-position: -200% 0;
+    }
 }
 
 .status-forca{
@@ -164,5 +247,12 @@ p{
 
     .barra-forca{
         gap: 0.5vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    body.transicao-liquida::before,
+    .resultado-senha.carregando::before{
+        animation: none;
     }
 }

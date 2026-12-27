@@ -64,8 +64,58 @@ function gerarSenha(){
         ...caracteresAleatorios.slice(posicaoNome)
     ];
     const senhaGerada = senha.join("");
-    document.getElementById("senha").textContent = senhaGerada;
-    atualizarForca(caracteresAleatorios.length * Math.log2(caracteres.length));
+    animarResultado(senhaGerada, caracteresAleatorios.length * Math.log2(caracteres.length));
+}
+
+function animarResultado(senha, entropia){
+    const resultado = document.getElementById("senha");
+    const botao = document.getElementById("botao-gerar");
+    const movimentoReduzido = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if(movimentoReduzido){
+        resultado.textContent = senha;
+        atualizarForca(entropia);
+        return;
+    }
+
+    const caracteres = Array.from(senha);
+    const caracteresVisuais = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*";
+    let passo = 0;
+    const totalPassos = 24;
+
+    botao.disabled = true;
+    resultado.setAttribute("aria-busy", "true");
+    resultado.setAttribute("aria-live", "off");
+    resultado.classList.add("carregando");
+    document.body.classList.remove("transicao-liquida");
+    void document.body.offsetWidth;
+    document.body.classList.add("transicao-liquida");
+
+    setTimeout(() => {
+        resultado.classList.remove("carregando");
+        const intervalo = setInterval(() => {
+            passo++;
+            const revelados = Math.floor(caracteres.length * passo / totalPassos);
+            const texto = caracteres.map((caractere, indice) => {
+                if(indice < revelados){
+                    return caractere;
+                }
+                return caracteresVisuais[Math.floor(Math.random() * caracteresVisuais.length)];
+            }).join("");
+            resultado.textContent = texto;
+
+            if(passo >= totalPassos){
+                clearInterval(intervalo);
+                resultado.textContent = senha;
+                resultado.setAttribute("aria-busy", "false");
+                resultado.setAttribute("aria-live", "polite");
+                atualizarForca(entropia);
+                botao.disabled = false;
+                document.body.classList.remove("transicao-liquida");
+            }
+        }, 55);
+    }, 700);
 }
 
 function obterIndiceAleatorio(limite){

@@ -10,9 +10,9 @@
     <!--Titulo e resultado da senha-->
     <h1>Gerador de Senha</h1>
     <h2>Senha:</h2>
-    <p id="senha"></p>
+    <p id="senha" class="resultado-senha" aria-live="polite" aria-busy="false"></p>
     <div>
-        <button onclick="gerarSenha()">Gerar Senha</button>
+        <button id="botao-gerar" onclick="gerarSenha()">Gerar Senha</button>
         <!--Opções da senha-->
         <div class="opcoes">
             <p>Opções:</p>
