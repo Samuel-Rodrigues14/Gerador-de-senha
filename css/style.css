@@ -143,3 +143,26 @@ p{
 .nivel-forca:nth-child(5) .segmento-forca{
     background-color: #2e7d32;
 }
+
+@media screen and (max-width: 768px) {
+    h1{
+        font-size: 10vh;
+    }
+
+    h2{
+        font-size: 7vh;
+    }
+
+    button{
+        padding: 3vh;
+        margin: 1vh;
+    }
+    .opcoes{
+        padding: 1vh;
+        margin: 1vh auto;
+    }
+
+    .barra-forca{
+        gap: 0.5vh;
+    }
+}
